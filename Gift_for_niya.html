@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>From Ephrem 💕</title>
+  <style>
+    body {
+      background-color: black;
+      margin: 0;
+      overflow: hidden;
+    }
+    .flower, .note {
+      position: absolute;
+      font-size: 30px;
+      font-weight: bold;
+      animation: float 8s infinite ease-in-out;
+    }
+    .note {
+      color: white;
+      font-size: 25px;
+    }
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Music autoplay & loop -->
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Your browser does not support audio.
+  </audio>
+
+  <script>
+    const flowers = ["🌹","🌸","💐","🌷","🌺","🌻","🌼"];
+    const notes = ["Ewedshalew 💕", "I like you Niya 💖", "From Ephrem 🌹"];
+
+    function createElement(content, className, color) {
+      const elem = document.createElement("div");
+      elem.className = className;
+      elem.textContent = content;
+      elem.style.left = Math.random() * window.innerWidth + "px";
+      elem.style.top = Math.random() * window.innerHeight + "px";
+      elem.style.color = color;
+      elem.style.animationDuration = (6 + Math.random() * 5) + "s";
+      document.body.appendChild(elem);
+      setTimeout(() => elem.remove(), 8000);
+    }
+
+    setInterval(() => {
+      const flower = flowers[Math.floor(Math.random() * flowers.length)];
+      createElement(flower, "flower", Math.random() > 0.5 ? "pink" : "red");
+    }, 600);
+
+    setInterval(() => {
+      const note = notes[Math.floor(Math.random() * notes.length)];
+      createElement(note, "note", "white");
+    }, 2500);
+  </script>
+</body>
+</html>
